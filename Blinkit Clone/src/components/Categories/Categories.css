@@ -1,0 +1,29 @@
+ .categories{
+
+    width:95%;
+
+    margin:30px auto;
+
+    display:grid;
+
+    grid-template-columns:repeat(8,1fr);
+
+    gap:15px;
+
+}
+
+.category-card img{
+
+    width:100%;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.category-card img:hover{
+
+    transform:scale(1.05);
+
+}

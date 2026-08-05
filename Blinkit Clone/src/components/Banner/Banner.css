@@ -1,0 +1,42 @@
+.pan-corner{
+    width:95%;
+    margin:20px auto;
+}
+
+.pan-corner img{
+    width:100%;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.banner-card{
+
+    width:95%;
+
+    margin:auto;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:15px;
+
+}
+
+.banner-card img{
+
+    width:33%;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.banner-card img:hover{
+
+    transform:scale(1.03);
+
+}
