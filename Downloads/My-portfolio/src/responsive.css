@@ -1,0 +1,116 @@
+/* Responsive-only overrides. Existing visual design is preserved. */
+html { width: 100%; overflow-x: hidden; }
+body, #root { width: 100%; min-width: 0; overflow-x: clip; }
+img, svg, video { max-width: 100%; }
+section { min-width: 0; }
+
+/* Header / navigation */
+.menu-toggle {
+  display: none;
+  border: 1px solid #0ef;
+  color: #0ef;
+  background: transparent;
+  border-radius: 8px;
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Skills */
+.section { gap: clamp(24px, 5vw, 70px); width: 100%; }
+.section > .container1 { flex: 1 1 360px; min-width: 0; }
+.con { width: 100%; max-width: 600px; }
+.technical-bars { width: 100%; }
+
+/* Projects */
+.project-content {
+  width: min(100%, 1200px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  padding-inline: clamp(12px, 4vw, 50px);
+}
+
+/* Contact */
+.contact { min-width: 0; }
+.contact-text, .contact-form { min-width: 0; }
+.contact-list li { overflow-wrap: anywhere; }
+
+@media (max-width: 1024px) {
+  .header { width: 96%; left: 2%; padding: 12px 18px; }
+  .navbar a { font-size: 16px; margin-left: 10px; padding: 5px 8px; }
+  .home { padding-left: 6%; padding-right: 6%; }
+  .section { padding: 40px 4%; }
+  .contact { padding: 80px 6%; gap: 2rem; }
+  .contact-text h2, .main-text h2 { font-size: clamp(36px, 5vw, 54px); }
+}
+
+@media (max-width: 768px) {
+  .header {
+    top: 10px; left: 3%; width: 94%;
+    flex-direction: row; justify-content: space-between; align-items: center;
+    gap: 10px; padding: 10px 14px;
+  }
+  .logo { font-size: 20px; }
+  .menu-toggle { display: inline-flex; align-items: center; justify-content: center; }
+  .navbar {
+    display: none;
+    position: absolute;
+    top: calc(100% + 9px); left: 0; right: 0;
+    width: 100%; padding: 14px;
+    flex-direction: column; align-items: stretch; gap: 9px;
+    background: rgba(0, 0, 0, .96);
+    border: 1px solid rgba(0, 238, 255, .45);
+    border-radius: 14px;
+    backdrop-filter: blur(15px);
+  }
+  .navbar.active { display: flex; }
+  .navbar a {
+    display: block; width: 100%; margin: 0; padding: 9px 12px;
+    text-align: center; font-size: 14px;
+  }
+  .home { padding-top: 125px; }
+  .about { padding: 110px 6% 70px; }
+  .section { flex-direction: column; align-items: center; gap: 28px; padding: 35px 5%; }
+  .section > .container1 { width: 100%; max-width: 600px; margin: 0; padding: 20px 10px; }
+  .h1 { margin-top: 45px; font-size: clamp(36px, 7vw, 50px); }
+  .heading1 { font-size: 25px; margin-bottom: 35px; }
+  .radial-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 10px; }
+  .radial-bar { max-width: 100%; }
+  .main-text { padding-top: 60px; margin-top: 40px; }
+  .project-content { margin-top: 32px; gap: 20px; }
+  .contact { grid-template-columns: 1fr; padding: 70px 7%; gap: 35px; }
+  .contact-text h2 { font-size: clamp(38px, 8vw, 52px); }
+  .contact-text h4 { font-size: 21px; }
+  .contact-text p, .contact-list li { font-size: 16px; }
+}
+
+@media (max-width: 520px) {
+  .home { padding-left: 5%; padding-right: 5%; }
+  .about { padding-left: 5%; padding-right: 5%; }
+  .service-list { width: 90%; grid-template-columns: minmax(0, 1fr); }
+  .project-content { grid-template-columns: minmax(0, 1fr); padding-inline: 5%; }
+  .row img { height: auto; aspect-ratio: 16 / 10; }
+  .layer { padding: 16px; }
+  .layer h5 { font-size: 18px; margin-bottom: 8px; }
+  .layer p { font-size: 13px; }
+  .contact { padding: 55px 6%; }
+  .contact-icons { flex-wrap: wrap; gap: 12px; }
+  .contact-form input, .contact-form textarea { font-size: 15px; }
+  .radial-bars { grid-template-columns: minmax(0, 1fr); }
+  .radial-bar { width: 180px; }
+  .main-text h2 { font-size: 38px; }
+}
+
+@media (max-width: 360px) {
+  .header { padding: 9px 10px; }
+  .logo { font-size: 17px; }
+  .home-content h1 { font-size: 27px; }
+  .home-content h3 { font-size: 18px; }
+  .home-image img { width: 170px; height: 170px; }
+  .service-list { width: 94%; }
+  .contact-list li { font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
